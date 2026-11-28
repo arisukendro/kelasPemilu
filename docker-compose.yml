@@ -1,0 +1,28 @@
+services:
+  kelas_pemilu:
+    image: doku-doku
+    build:
+      context: .
+      dockerfile: docker-config/Dockerfile
+    container_name: kelas_pemilu_app
+    restart: always
+    ports:
+      - "49103:80"
+    environment:
+      TZ: Asia/Jakarta
+    volumes:
+      - ./:/var/www/html
+      - ./docker-config/php.ini:/usr/local/etc/php/conf.d/99-upload.ini
+      - ./docker-config/vhost.conf:/etc/apache2/sites-enabled/000-default.conf
+      - ./docker-config/apache.conf:/etc/apache2/conf-enabled/docker-override.conf
+      - /etc/localtime:/etc/localtime:ro
+    networks:
+      - kelas_net
+      - db_net
+
+networks:
+  db_net:
+    external: true
+    name: mysql-central_db_net
+  kelas_net:
+    name: kelas_net

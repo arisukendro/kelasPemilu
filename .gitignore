@@ -1,0 +1,32 @@
+# Konfigurasi sensitif (WAJIB diabaikan)
+.env
+
+# Dependensi Composer (sudah diwakili composer.json & composer.lock)
+/vendor/
+
+# File runtime CodeIgniter (cache, logs, session, debugbar, uploads)
+/writable/cache/*
+!/writable/cache/index.html
+!/writable/cache/.gitkeep
+/writable/logs/*
+!/writable/logs/index.html
+!/writable/logs/.gitkeep
+/writable/session/*
+!/writable/session/.gitkeep
+/writable/debugbar/*
+!/writable/debugbar/.gitkeep
+/writable/uploads/*
+!/writable/uploads/.gitkeep
+
+# File unggahan user (gambar/video soal, tanda tangan, materi, thumbnail)
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# Folder referensi screenshot (opsional: hapus baris ini jika ingin ikut di-upload)
+/referensi/
+
+# File sistem OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
